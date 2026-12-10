@@ -23,7 +23,11 @@ const id = `sub-${placement}`;
 ---
 
 <section class:list={["sub", `sub-${placement}`]} data-sub aria-labelledby={`${id}-h`}>
-  <h2 id={`${id}-h`} class="sub-title">Get new essays by email</h2>
+  <div class="sub-head">
+    <!-- Mailbox icon from Phosphor Icons (MIT) -->
+    <span class="sub-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M104,152a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16H96A8,8,0,0,1,104,152Zm136-36v60a16,16,0,0,1-16,16H136v32a8,8,0,0,1-16,0V192H32a16,16,0,0,1-16-16V116A60.07,60.07,0,0,1,76,56h76V24a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H168V56h12A60.07,60.07,0,0,1,240,116ZM120,176V116a44,44,0,0,0-88,0v60Zm104-60a44.05,44.05,0,0,0-44-44H168v72a8,8,0,0,1-16,0V72H116.75A59.86,59.86,0,0,1,136,116v60h88Z"/></svg></span>
+    <h2 id={`${id}-h`} class="sub-title">Get new essays by email</h2>
+  </div>
   <p class="sub-copy">A few times a year, when there’s something new.</p>
   <div class="sub-stack">
     <form
@@ -90,7 +94,10 @@ const id = `sub-${placement}`;
   :global(html.nc-subscribed) .sub-ok { display: block; }
 
   .sub-title { margin: 0; font: inherit; font-weight: 700; color: var(--color-heading); }
-  .sub-copy { margin: 0.1rem 0 0.5rem; color: var(--sub-muted); }
+  .sub-head { display: flex; align-items: center; gap: 10px; }
+  .sub-ico { flex: none; width: 22px; height: 22px; display: flex; color: var(--color-heading); }
+  .sub-ico svg { width: 100%; height: 100%; display: block; }
+  .sub-copy { margin: calc(0.1rem + 8px) 0 0.5rem; color: var(--sub-muted); }
 
   /* Form row and success line share one grid cell: crossfade without a layout jump */
   .sub-stack { display: grid; }
